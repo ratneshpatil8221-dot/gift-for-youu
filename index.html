@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Secret Gift ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: #ffe6f0;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        #gift {
+            font-size: 70px;
+            cursor: pointer;
+            margin-top: 20vh;
+        }
+
+        #content {
+            display: none;
+            padding: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #noBtn {
+            position: absolute;
+        }
+
+        #messageContent {
+            display: none;
+            padding: 20px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 24px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="gift" onclick="openGift()">🎁</div>
+
+<div id="content">
+    <h3>Do you love me? 😳</h3>
+    <button onclick="yes()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😅</button>
+</div>
+
+<div id="messageContent">
+    <h2>💌 A Message For You</h2>
+
+    <p>
+        I LOVE YOU THE MOST ❤️🧿🫂✨
+    </p>
+</div>
+
+<!-- 🎶 Your song -->
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<script>
+function openGift() {
+    document.getElementById("gift").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    createHearts();
+}
+
+function yes() {
+    document.getElementById("content").style.display = "none";
+    document.getElementById("messageContent").style.display = "block";
+
+    // play song
+    document.getElementById("bgMusic").play();
+}
+
+function moveNo() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    let btn = document.getElementById("noBtn");
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    if (!btn.count) btn.count = 0;
+    btn.count++;
+
+    if (btn.count > 5) {
+        yes();
+    }
+}
+
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (10 + Math.random() * 30) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
